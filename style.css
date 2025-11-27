@@ -1,0 +1,90 @@
+/* Fonte GTA vibe */
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #0e0e0e;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+/* Topo */
+.topo {
+    background: #111;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #d4a017;
+}
+
+.logo {
+    font-family: 'Anton', sans-serif;
+    font-size: 32px;
+    color: #d4a017;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+nav a:hover {
+    color: #d4a017;
+}
+
+/* Banner */
+.banner {
+    background: url('https://i.imgur.com/n1TN1vE.jpeg') center/cover;
+    padding: 120px 20px;
+    text-align: center;
+}
+
+.banner h2 {
+    font-size: 48px;
+    color: #fff;
+    font-family: 'Anton', sans-serif;
+}
+
+.banner p {
+    font-size: 20px;
+}
+
+.botao {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #d4a017;
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.botao:hover {
+    background: #b88d12;
+}
+
+/* Seções */
+.secao {
+    padding: 50px 20px;
+    border-bottom: 1px solid #222;
+}
+
+.secao h2 {
+    font-family: 'Anton', sans-serif;
+    color: #d4a017;
+}
+
+/* Rodapé */
+footer {
+    background: #111;
+    text-align: center;
+    padding: 20px;
+    border-top: 3px solid #d4a017;
+}
+

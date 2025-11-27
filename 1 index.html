@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Brasil Play Alfa — BPA (Site Completo)</title>
+  <meta name="description" content="Site oficial do servidor Brasil Play Alfa - SAMP" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-p8fXb..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /* ========= RESET & BASE ========= */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body,#app{height:100%}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;line-height:1.4;background:#070707;color:#f5f5f5;overflow-x:hidden}
+
+    /* ===== animated background (canvas) ===== */
+    #bgCanvas{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0}
+
+    /* ===== container ===== */
+    .wrap{position:relative;z-index:5;max-width:1200px;margin:0 auto;padding:20px}
+
+    /* ===== HEADER ===== */
+    header.header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:3px solid #b88d12;background:rgba(0,0,0,0.25)}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{font-family:Anton, sans-serif;color:#d4a017;font-size:28px;letter-spacing:1px}
+    .sublogo{font-size:12px;color:#ddd;opacity:.8}
+    nav.mainnav{display:flex;gap:12px}
+    nav.mainnav a{color:#eee;text-decoration:none;padding:8px 12px;border-radius:6px;font-weight:600}
+    nav.mainnav a:hover{background:rgba(212,160,23,0.08);color:#d4a017}
+
+    /* ===== hero / banner ===== */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center;padding:40px 0}
+    .hero .lead{padding:24px;background:linear-gradient(180deg,rgba(0,0,0,0.45),rgba(0,0,0,0.6));border:1px solid rgba(212,160,23,0.06);border-radius:12px}
+    .hero h1{font-family:Anton, sans-serif;font-size:46px;color:#ffd76a;margin-bottom:10px}
+    .hero p{color:#ddd;margin-bottom:16px}
+    .cta{display:flex;gap:12px}
+    .btn{background:#d4a017;color:#000;padding:12px 18px;border-radius:8px;font-weight:700;text-decoration:none}
+    .btn.ghost{background:transparent;color:#d4a017;border:2px solid rgba(212,160,23,0.16)}
+
+    /* ===== RIGHT PANEL (status, discord, rank) ===== */
+    .panel{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.35));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .panel h3{color:#ffd76a;margin-bottom:8px}
+    .status{display:flex;gap:10px;align-items:center}
+    .dot{width:12px;height:12px;border-radius:50%}
+    .dot.online{background:#2ecc71}
+    .small{font-size:13px;color:#ddd}
+
+    /* ===== grid sections ===== */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(0,0,0,0.3));padding:16px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    .card h4{color:#ffd76a;margin-bottom:8px}
+    .card p{font-size:14px;color:#ddd}
+
+    /* ===== SECTIONS COMMON ===== */
+    section.secao{padding:40px 0;border-top:1px solid rgba(255,255,255,0.03)}
+    .secao h2{font-family:Anton;font-size:28px;color:#ffd76a;margin-bottom:10px}
+    .secao .desc{color:#ddd;margin-bottom:18px}
+
+    /* ===== TEAM CARDS ===== */
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .team-card{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;background:rgba(0,0,0,0.35);border:1px solid rgba(212,160,23,0.06)}
+    .avatar{width:64px;height:64px;border-radius:8px;background-size:cover;background-position:center}
+    .tc-right h5{margin-bottom:6px}
+    .role{font-size:13px;color:#d4a017;font-weight:700}
+
+    /* ===== RULES ===== */
+    .rules-list{display:flex;flex-direction:column;gap:8px}
+    .rule{padding:12px;border-radius:8px;background:rgba(255,255,255,0.015)}
+
+    /* ===== SHOP / VIP ===== */
+    .shop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .product{padding:12px;border-radius:10px;background:rgba(0,0,0,0.4);border:1px solid rgba(212,160,23,0.04)}
+    .price{font-weight:800;color:#ffd76a}
+
+    /* ===== LOGIN / MODALS ===== */
+    .modal{position:fixed;left:0;top:0;width:100%;height:100%;display:none;align-items:center;justify-content:center;padding:20px}
+    .modal.show{display:flex}
+    .modal .inner{background:#0b0b0b;padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);width:100%;max-width:420px}
+    .field{margin-bottom:12px}
+    input,select,textarea{width:100%;padding:10px;border-radius:8px;background:#0f0f0f;border:1px solid rgba(255,255,255,0.04);color:#fff}
+    .muted{color:#bbb;font-size:13px}
+
+    /* ===== PANELS & TABLES ===== */
+    .table{width:100%;border-collapse:collapse}
+    .table th,.table td{padding:10px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.03)}
+
+    /* ===== MAP / CARROS / SKINS ===== */
+    .media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+    .media{height:110px;background-size:cover;border-radius:8px}
+
+    /* ===== charts ===== */
+    .chart-wrap{background:rgba(0,0,0,0.35);padding:12px;border-radius:8px}
+
+    /* ===== events & wars ===== */
+    .event{display:flex;justify-content:space-between;padding:12px;border-radius:8px}
+
+    /* ===== FOOTER ===== */
+    footer{padding:20px 0;text-align:center;color:#bbb;border-top:1px solid rgba(255,255,255,0.03);margin-top:40px}
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr}
+      nav.mainnav{display:none}
+    }
+
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+
+  <div id="app" class="wrap">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">Brasil Play Alfa</div>
+        <div class="sublogo">BPA • SAMP</div>
+      </div>
+
+      <nav class="mainnav">
+        <a href="#home">Início</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#regras">Regras</a>
+        <a href="#loja">Compra / VIP</a>
+        <a href="#profissoes">Profissões</a>
+        <a href="#carros">Carros</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#painel">Painel</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <a class="btn" id="btnOpenLogin" href="#">Entrar</a>
+        <a class="btn ghost" id="btnOpenRegister" href="#">Registrar</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="lead">
+        <h1>Brasil Play Alfa</h1>
+        <p>Servidor SAMP com foco em diversão, roleplay e comunidade. Entre, participe dos eventos e ganhe prêmios!</p>
+        <div class="cta">
+          <a class="btn" id="joinServer">Entrar no servidor</a>
+          <a class="btn ghost" id="openDiscord">Entrar no Discord</a>
+        </div>
+
+        <div class="grid" style="margin-top:18px">
+          <div class="card panel">
+            <h4>Status do Servidor</h4>
+            <div class="status"><div class="dot online"></div><div class="small">Online - 42 jogadores</div></div>
+            <div style="margin-top:8px" class="small">IP: <strong>play.brasilplay.alfa</strong></div>
+          </div>
+
+          <div class="card panel">
+            <h4>Discord</h4>
+            <p class="small">Canal principal do servidor para suporte, anúncios e comunidade.</p>
+            <a class="btn" id="discordLink">Abrir Discord</a>
+          </div>
+
+          <div class="card panel">
+            <h4>Últimos eventos</h4>
+            <p class="small">Corrida semanal • Guerra de facções • Evento surpresa</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <h3>Rank e Destaques</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+          <div class="small">Top 1: <strong>Admin_GOD</strong></div>
+          <div class="small">Top 2: <strong>PlayerX</strong></div>
+          <div class="small">VIPs online: <strong>8</strong></div>
+        </div>
+
+        <div style="margin-top:12px">
+          <h4 style="color:#ffd76a">Conecte-se</h4>
+          <p class="muted">IP e portas no painel de servidor</p>
+          <a class="btn" id="showPanel">Abrir Painel</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- EQUIPE -->
+    <section id="equipe" class="secao">
+      <h2>Equipe Administrativa</h2>
+      <p class="desc">Conheça quem mantém o servidor no ar — Admins, Moderadores e Equipe Técnica.</p>
+
+      <div class="team-grid" id="teamGrid"></div>
+    </section>
+
+    <!-- REGRAS -->
+    <section id="regras" class="secao">
+      <h2>Regras do Servidor</h2>
+      <p class="desc">Leia com atenção — violar as regras pode resultar em ban.</p>
+
+      <div class="rules-list">
+        <div class="rule"><strong>1.</strong> Respeito entre jogadores — sem ofensas raciais ou incitação.</div>
+        <div class="rule"><strong>2.</strong> Sem cheats / mods que alterem o jogo.</div>
+        <div class="rule"><strong>3.</strong> Abuse de bugs deve ser reportado imediatamente.</div>
+        <div class="rule"><strong>4.</strong> Sem propaganda de outros servidores sem permissão.</div>
+        <div class="rule"><strong>5.</strong> Siga as orientações dos Moderadores e Admins.</div>
+      </div>
+
+    </section>
+
+    <!-- LOJA / VIP -->
+    <section id="loja" class="secao">
+      <h2>Compra / VIP / Patrocinados</h2>
+      <p class="desc">Adquira pacotes VIP para ganhar vantagens cosméticas e acesso a áreas exclusivas.</p>
+
+      <div class="shop-grid" id="shopGrid"></div>
+
+    </section>
+
+    <!-- PROFISSÕES / EMPREGOS / FACCOES / LEIS / ECONOMIA -->
+    <section id="profissoes" class="secao">
+      <h2>Profissões & Empregos</h2>
+      <p class="desc">Cargos e formas de ganhar dinheiro dentro do servidor.</p>
+      <div class="grid">
+        <div class="card">
+          <h4>Motorista</h4>
+          <p>Entrega cargas, ganha por entrega e experiência.</p>
+        </div>
+        <div class="card">
+          <h4>Policial</h4>
+          <p>Trabalha na lei do servidor, protege a cidade e prende criminosos.</p>
+        </div>
+        <div class="card">
+          <h4>Médico</h4>
+          <p>Atende jogadores feridos, libera hospitais e profissões.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:18px">Facções</h3>
+      <div class="grid" style="margin-top:12px">
+        <div class="card">Gang A — Controle territorial</div>
+        <div class="card">Facção B — Comércio ilegal</div>
+        <div class="card">Facção C — Proteção</div>
+      </div>
+
+      <h3 style="margin-top:18px">Leis & Economia</h3>
+      <div class="card" style="margin-top:10px">
+        <p>O servidor conta com economia baseada em salário, comércio e impostos. Crimes alteram notoriedade.</p>
+      </div>
+
+      <div style="margin-top:12px" class="chart-wrap">
+        <canvas id="ecoChart" height="120"></canvas>
+      </div>
+    </section>
+
+    <!-- CARROS / ARMAS / SKINS -->
+    <section id="carros" class="secao">
+      <h2>Carros, Armas e Skins</h2>
+      <p class="desc">Mostruário com veículos, armas e skins disponíveis no servidor.</p>
+
+      <div class="media-grid" id="mediaGrid"></div>
+    </section>
+
+    <!-- EVENTOS -->
+    <section id="eventos" class="secao">
+      <h2>Eventos</h2>
+      <p class="desc">Eventos semanais e especiais com prêmios.</p>
+
+      <div id="eventsList"></div>
+    </section>
+
+    <!-- GUERRAS -->
+    <section id="guerras" class="secao">
+      <h2>Guerras de Facções</h2>
+      <p class="desc">Registre e acompanhe as guerras entre facções.</p>
+
+      <div id="warsList"></div>
+    </section>
+
+    <!-- PAINEL (PLAYER + ADMIN) -->
+    <section id="painel" class="secao">
+      <h2>Painel do Jogador / Administração</h2>
+      <p class="desc">Ferramentas de gestão — aqui apresentamos um mockup do painel (parte do sistema ainda precisa de backend).</p>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:320px" class="card">
+          <h4>Informações do jogador</h4>
+          <table class="table">
+            <tr><th>Nome</th><td id="pname">—</td></tr>
+            <tr><th>Dinheiro</th><td id="pmoney">R$ 0</td></tr>
+            <tr><th>XP</th><td id="pxp">0</td></tr>
+          </table>
+          <div style="margin-top:12px">
+            <button class="btn" id="btnToggleAdmin">Entrar como Admin</button>
+          </div>
+        </div>
+
+        <div style="flex:1;min-width:320px" class="card" id="adminPanel" hidden>
+          <h4>Painel Administrativo</h4>
+          <p class="muted">Ações rápidas</p>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <button class="btn">Banir</button>
+            <button class="btn ghost">Kick</button>
+            <button class="btn">Fechar servidor</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CONTATO / DISCORD -->
+    <section id="contato" class="secao">
+      <h2>Contato & Redes</h2>
+      <p class="desc">Coloque aqui seu Discord, redes sociais e formulários de contato.</p>
+
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <h4>Discord Oficial</h4>
+          <p class="muted">Clique para abrir o servidor do Discord.</p>
+        </div>
+        <div>
+          <a class="btn" id="discordBtn">Abrir Discord</a>
+        </div>
+      </div>
+
+    </section>
+
+    <footer>
+      Brasil Play Alfa © <span id="year"></span> — Feito com ❤️ • Versão demo
+    </footer>
+
+  </div>
+
+  <!-- LOGIN / REGISTER MODAL (non-functional) -->
+  <div class="modal" id="modalLogin">
+    <div class="inner">
+      <h3>Entrar</h3>
+      <div class="field"><input id="loginUser" placeholder="Usuário / Email" /></div>
+      <div class="field"><input id="loginPass" placeholder="Senha" type="password" /></div>
+      <div style="display:flex;gap:8px"><button class="btn" id="doLogin">Entrar</button><button class="btn ghost" id="closeLogin">Fechar</button></div>
+      <p class="muted">* Sistema de login mock — precisa de backend para funcionar.</p>
+    </div>
+  </div>
+
+  <div class="modal" id="modalRegister">
+    <div class="inner">
+      <h3>Registrar</h3>
+      <div class="field"><input placeholder="Nome de usuário" /></div>
+      <div class="field"><input placeholder="Email" /></div>
+      <div class="field"><input placeholder="Senha" type="password" /></div>
+      <div style="display:flex;gap:8px"><button class="btn">Registrar</button><button class="btn ghost" id="closeRegister">Fechar</button></div>
+      <p class="muted">* Você pode integrar com Firebase / Auth depois.</p>
+    </div>
+  </div>
+
+  <!-- SCRIPTS: charts, interactions and animated background -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // ===== basic data (you'll replace with real info) =====
+    const team = [
+      {name:'Admin_GOD',role:'Administrador',avatar:'https://i.imgur.com/4Y4X5kS.png'},
+      {name:'Mod_Luna',role:'Moderador',avatar:'https://i.imgur.com/8Km9tLL.png'},
+      {name:'Dev_Coder',role:'Desenvolvedor',avatar:'https://i.imgur.com/0f6R0vX.png'}
+    ];
+
+    const shop = [
+      {title:'VIP Bronze',price:'R$10',desc:'Aparência VIP e acesso a área VIP.'},
+      {title:'VIP Prata',price:'R$25',desc:'Extras cosméticos e mais slots.'},
+      {title:'Patrocinador',price:'R$100',desc:'Status no site, promoção e grupo especial.'}
+    ];
+
+    const medias = [
+      {title:'Infernus',img:'https://i.imgur.com/K0k1h7N.jpg'},
+      {title:'Comet',img:'https://i.imgur.com/vz4YqvK.jpg'},
+      {title:'Feltzer',img:'https://i.imgur.com/3kL9qcx.jpg'},
+      {title:'AK-47',img:'https://i.imgur.com/2YdP4Qk.jpg'}
+    ];
+
+    const events = [
+      {title:'Corrida Noturna',date:'2025-12-03',desc:'Corrida por dinheiro e XP'},
+      {title:'Guerra de Facções',date:'2025-12-10',desc:'Conquiste territórios'}
+    ];
+
+    const wars = [
+      {facA:'Gang A',facB:'Facção B',status:'Em andamento',score:'3 - 1'}
+    ];
+
+    // ===== render equipe =====
+    const teamGrid = document.getElementById('teamGrid');
+    team.forEach(t=>{
+      const el = document.createElement('div');el.className='team-card';
+      el.innerHTML = `<div class="avatar" style="background-image:url(${t.avatar})"></div><div class="tc-right"><h5>${t.name}</h5><div class="role">${t.role}</div><div class="muted">Contato: Discord</div></div>`;
+      teamGrid.appendChild(el);
+    });
+
+    // ===== render shop =====
+    const shopGrid = document.getElementById('shopGrid');
+    shop.forEach(s=>{
+      const el = document.createElement('div');el.className='product';
+      el.innerHTML = `<h4>${s.title}</h4><p class='muted'>${s.desc}</p><div style='margin-top:8px'><span class='price'>${s.price}</span> <button class='btn' style='float:right'>Comprar</button></div>`;
+      shopGrid.appendChild(el);
+    });
+
+    // ===== media grid =====
+    const mediaGrid = document.getElementById('mediaGrid');
+    medias.forEach(m=>{
+      const el = document.createElement('div');el.className='media';el.style.backgroundImage=`url(${m.img})`;
+      mediaGrid.appendChild(el);
+    });
+
+    // ===== events / wars =====
+    const eventsList = document.getElementById('eventsList');
+    events.forEach(ev=>{
+      const e = document.createElement('div');e.className='event';
+      e.innerHTML = `<div><strong>${ev.title}</strong><div class='muted'>${ev.date}</div></div><div><button class='btn'>Participar</button></div>`;
+      eventsList.appendChild(e);
+    });
+
+    const warsList = document.getElementById('warsList');
+    wars.forEach(w=>{
+      const e = document.createElement('div');e.className='event';
+      e.innerHTML = `<div><strong>${w.facA}</strong> vs <strong>${w.facB}</strong><div class='muted'>${w.status}</div></div><div class='muted'>${w.score}</div>`;
+      warsList.appendChild(e);
+    });
+
+    // ===== chart =====
+    const ctx = document.getElementById('ecoChart').getContext('2d');
+    new Chart(ctx,{type:'line',data:{labels:['Sem1','Sem2','Sem3','Sem4'],datasets:[{label:'Economia (R$)',data:[1200,1400,1100,1750],fill:true}]},options:{responsive:true,plugins:{legend:{display:false}}}});
+
+    // ===== painel demo =====
+    document.getElementById('pname').innerText = 'Visitante';
+    document.getElementById('pmoney').innerText = 'R$ 1.250';
+    document.getElementById('pxp').innerText = '240 XP';
+
+    document.getElementById('btnToggleAdmin').addEventListener('click',()=>{
+      const ad = document.getElementById('adminPanel');ad.hidden = !ad.hidden;
+    });
+
+    // ===== modal actions =====
+    const modalLogin = document.getElementById('modalLogin');
+    const modalRegister = document.getElementById('modalRegister');
+    document.getElementById('btnOpenLogin').addEventListener('click',e=>{e.preventDefault();modalLogin.classList.add('show')});
+    document.getElementById('btnOpenRegister').addEventListener('click',e=>{e.preventDefault();modalRegister.classList.add('show')});
+    document.getElementById('closeLogin').addEventListener('click',()=>modalLogin.classList.remove('show'));
+    document.getElementById('closeRegister').addEventListener('click',()=>modalRegister.classList.remove('show'));
+    document.getElementById('doLogin').addEventListener('click',()=>{alert('Login mock — integrar com backend (Firebase, Supabase, etc)');modalLogin.classList.remove('show')});
+
+    // ===== discord button handlers (replace with your invite link) =====
+    const discordHref = 'https://discord.gg/SEU-CODIGO-AQUI';
+    document.getElementById('discordLink').addEventListener('click',()=>window.open(discordHref,'_blank'));
+    document.getElementById('discordBtn').addEventListener('click',()=>window.open(discordHref,'_blank'));
+    document.getElementById('openDiscord').addEventListener('click',()=>window.open(discordHref,'_blank'));
+
+    // ===== year =====
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // ===== animated background (simple particle canvas) =====
+    const canvas = document.getElementById('bgCanvas');
+    const ctxBg = canvas.getContext('2d');
+    let W, H, particles=[];
+    function initCanvas(){W=canvas.width=innerWidth;H=canvas.height=innerHeight;particles=[];for(let i=0;i<80;i++){particles.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3,r:Math.random()*2+0.5})}}
+    function tick(){ctxBg.clearRect(0,0,W,H);for(let p of particles){p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctxBg.beginPath();ctxBg.fillStyle='rgba(212,160,23,0.06)';ctxBg.arc(p.x,p.y,p.r,0,Math.PI*2);ctxBg.fill()}requestAnimationFrame(tick)}
+    initCanvas();tick();window.addEventListener('resize',initCanvas);
+
+    // ===== smooth scroll for anchors =====
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const href=a.getAttribute('href');if(href.length>1){e.preventDefault();document.querySelector(href).scrollIntoView({behavior:'smooth'});}})});
+
+    // ===== small accessibility improvements =====
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){modalLogin.classList.remove('show');modalRegister.classList.remove('show')}});
+
+  </script>
+
+</body>
+</html>
+
